@@ -1,0 +1,24 @@
+import { Router } from 'express';
+import authRoutes from './auth.routes';
+import userRoutes from './user.routes';
+import roleRoutes from './role.routes';
+import auditRoutes from './audit.routes';
+import productRoutes from './product.routes';
+import { brandRouter, categoryRouter } from './catalog.routes';
+import movementRoutes from './movement.routes';
+import dashboardRoutes from './dashboard.routes';
+// ...
+
+
+const router = Router();
+router.use('/auth', authRoutes);
+router.use('/users', userRoutes);
+router.use('/roles', roleRoutes);
+router.use('/audit', auditRoutes);
+router.use('/brands', brandRouter);
+router.use('/categories', categoryRouter);
+router.use('/products', productRoutes);
+router.use('/movements', movementRoutes);
+router.use('/dashboard', dashboardRoutes);
+
+export default router;
